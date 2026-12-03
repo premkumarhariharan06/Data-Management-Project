@@ -1,0 +1,16 @@
+# Python environment and temporary files
+.venv/
+__pycache__/
+*.pyc
+
+# macOS files
+.DS_Store
+
+# Local settings and credentials
+.env
+
+# Database can be recreated from the CSV and scripts
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
