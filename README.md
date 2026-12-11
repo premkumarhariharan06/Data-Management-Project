@@ -74,6 +74,31 @@ The models are:
 
 Imputation and scaling are fitted only on the training data. Identifiers are not used as predictors. All models are evaluated on the same test set.
 
+## Exploratory Data Analysis
+
+The training data was explored using feature distributions grouped by
+classification and a Spearman correlation heatmap. Missing measurements
+were excluded from the relevant calculations. Period, depth, and radius
+were plotted on log10 scales; nonpositive values were excluded from
+those plots only. These visualization choices did not change model inputs.
+
+False positives showed a larger concentration at short orbital periods
+and very large transit depths. Stellar temperature and radius overlapped
+substantially between classes, although false positives had more extended
+upper tails.
+
+The strongest feature correlations were temperature with radius (0.59)
+and period with duration (0.57). All other pairwise correlations had
+absolute values no greater than 0.26.
+
+Generated files:
+
+- `figures/eda_feature_distributions.png`
+- `figures/eda_correlation_heatmap.png`
+- `results/eda_summary.csv`
+- `results/eda_missing_values.csv`
+- `results/eda_correlations.csv`
+
 ## Results
 
 Precision, recall, and F1 treat CANDIDATE as the positive class.
@@ -115,6 +140,7 @@ The Python scripts, SQL files, and CSV inputs are located in the project root.
 | `split_data.py` | Splits the joined data by star |
 | `train.csv` and `test.csv` | Generated training and testing datasets |
 | `train_models.py` | Trains and evaluates the five model configurations |
+| `explore_data.py` | Generates training-data summaries, distributions, and a correlation heatmap |
 | `requirements.txt` | Python package versions |
 | `results/` | Model metrics and test predictions |
 | `figures/` | Confusion matrix images |
@@ -133,6 +159,7 @@ python clean_data.py
 python create_database.py
 python run_queries.py
 python split_data.py
+python explore_data.py
 python train_models.py
 ```
 
