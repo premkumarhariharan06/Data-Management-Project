@@ -1,5 +1,6 @@
 # Python environment and temporary files
 .venv/
+.venv/old/
 __pycache__/
 *.pyc
 
